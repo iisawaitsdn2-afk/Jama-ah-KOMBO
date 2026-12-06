@@ -12,7 +12,6 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    '#app{display:none!important}',
     '#pub{display:none;position:fixed;inset:0;z-index:90;overflow:auto;padding:24px 16px 40px;background:var(--bg);color:var(--tx);font-family:Poppins,system-ui,sans-serif}',
     '.pub-wrap{max-width:900px;margin:0 auto}',
     '.pub-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px}',
