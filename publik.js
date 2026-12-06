@@ -16,7 +16,7 @@
     '.pub-wrap{max-width:900px;margin:0 auto}',
     '.pub-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 22px}',
     '.pub-brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.08em}',
-    '.pub-brand .lm{width:40px;height:40px;border-radius:12px;background:var(--pr);color:white;display:grid;place-items:center;font-size:19px}',
+    '.pub-brand .pub-logo{width:40px;height:40px;border-radius:11px;object-fit:cover;display:block}',
     '.pub-brand small{display:block;color:var(--mu);font-size:11px;letter-spacing:.2em}',
     '.pub-note{text-align:center;margin:22px auto 0;max-width:650px;font-size:12px;color:var(--mu);line-height:1.7}',
     '#pub-root{min-height:200px}',
@@ -30,7 +30,7 @@
   pub.innerHTML =
     '<div class="pub-wrap">' +
       '<header class="pub-head">' +
-        '<div class="pub-brand"><span class="lm">K</span><span>KOMBO<small>JAMA\'AH</small></span></div>' +
+        '<div class="pub-brand"><img class="pub-logo" src="ikon-512.png" alt="Logo KOMBO"><span>KOMBO<small>JAMA\'AH</small></span></div>' +
         '<button type="button" class="btn" id="pub-login">Masuk Pengurus</button>' +
       '</header>' +
       '<div id="pub-root"><div id="sh-root"></div></div>' +
