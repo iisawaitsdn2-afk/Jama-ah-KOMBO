@@ -38,7 +38,6 @@ di **Pengaturan → Kode Pelanggaran**.
 
 ## 🔐 Akun
 
-- Login pertama kali: **admin / admin123**. **Segera ganti** di Pengaturan → *Pengguna & Akses*.
 - Admin bisa menambah pengguna dan menentukan kelas yang boleh dibuka tiap pengurus.
 - Password disimpan dalam bentuk hash di sheet tersembunyi `USERS`.
 
@@ -82,3 +81,5 @@ Data tersimpan di `localStorage` dan disinkronkan ke Google Sheets lewat Google 
 ## 🚀 Deploy
 
 GitHub Pages: *Settings → Pages → Branch `main` / root*.
+## Peta arsitektur
+[Peta arsitektur KOMBO JAMA'AH](https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/peta-arsitektur.html
