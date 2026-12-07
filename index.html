@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KOMBO JAMA'AH - Aplikasi Pendataan Jama'ah dan Catatan Pelanggaran</title>
-<meta name="description" content="KOMBO JAMA'AH adalah aplikasi web untuk pendataan jama'ah, pencatatan pelanggaran, dan jadwal sholat. Masuk sebagai admin atau pengurus kelas.">
+<title>KOMBO JAMA'AH | Data Jama'ah, Rekap Pelanggaran &amp; Jadwal Sholat</title>
+<meta name="description" content="Kombo Jama'ah adalah aplikasi web pondok pesantren untuk mengelola data jama'ah per kelas, mencatat dan merekap pelanggaran mingguan, bulanan, tahunan, serta melihat jadwal sholat harian.">
+<meta name="keywords" content="Kombo Jama'ah, aplikasi pondok pesantren, data jama'ah, rekap pelanggaran santri, jadwal sholat, naik kelas">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Latif">
 <link rel="canonical" href="https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/">
-<meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="KOMBO JAMA'AH">
-<meta property="og:title" content="KOMBO JAMA'AH - Aplikasi Pendataan Jama'ah">
-<meta property="og:description" content="Aplikasi web untuk pendataan jama'ah, pencatatan pelanggaran, dan jadwal sholat.">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="KOMBO JAMA'AH | Data Jama'ah, Rekap Pelanggaran &amp; Jadwal Sholat">
+<meta property="og:description" content="Aplikasi web pondok pesantren untuk data jama'ah, rekap pelanggaran, dan jadwal sholat harian.">
 <meta property="og:url" content="https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/">
-<meta property="og:image" content="https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/ikon-512.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KOMBO JAMA'AH","url":"https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/","description":"Aplikasi pendataan jama'ah dan catatan pelanggaran, dilengkapi jadwal sholat.","inLanguage":"id","applicationCategory":"EducationalApplication","operatingSystem":"Web","image":"https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/ikon-512.png"}</script>
+<meta name="twitter:title" content="KOMBO JAMA'AH">
+<meta name="twitter:description" content="Aplikasi web pondok pesantren untuk data jama'ah, rekap pelanggaran, dan jadwal sholat harian.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KOMBO JAMA'AH","url":"https://iisawaitsdn2-afk.github.io/Jama-ah-KOMBO/","inLanguage":"id","applicationCategory":"EducationalApplication","operatingSystem":"Web","description":"Aplikasi web pondok pesantren untuk mengelola data jama'ah per kelas, merekap pelanggaran mingguan, bulanan dan tahunan, serta jadwal sholat harian.","creator":{"@type":"Person","name":"Latif"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="ikon-512.png">
@@ -343,7 +346,8 @@ dialog[open]::backdrop{animation:fadeIn .3s}
 .sh-strip{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:20px;cursor:pointer}.sh-strip>div{flex:1}.sh-strip b{display:block}
 .sh-strip .ico{width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--pr);display:grid;place-items:center;flex:none}
 @media(max-width:800px){.sh-hero{padding:20px}.sh-cd{font-size:34px}.sh-r{grid-template-columns:84px 1fr auto;padding:12px 14px}}
-/* ===== REKAP ===== */
+.lg-desc{margin-top:12px;font-size:13px;line-height:1.6;color:rgba(231,240,236,.6);max-width:300px;opacity:0;animation:lgUp 1s 2.3s ease forwards}
+/* ===== REKAP & NAIK KELAS ===== */
 .rk-sel{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .rk-sel select{width:auto;min-width:130px}
 .rk-st{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:8px}
@@ -351,9 +355,13 @@ dialog[open]::backdrop{animation:fadeIn .3s}
 .rk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);font-weight:700;font-size:13px}
 .rk-n.r1{background:#f5c542;color:#3a2a00}.rk-n.r2{background:#cfd8dc;color:#263238}.rk-n.r3{background:#e0a878;color:#3b2310}
 .rk-b{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:80px}.rk-b i{display:block;height:100%;background:var(--pr);border-radius:99px}
+.nk-r{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.nk-r .ar{color:var(--mu);text-align:center}.nk-r select{width:auto;max-width:100%}
+textarea.ta{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--solid);color:var(--tx);font:inherit;font-size:14px}
 </style>
 </head>
 <body>
+<noscript><div style="padding:24px;font-family:sans-serif;color:#eafaf1;background:#04120d"><h1>KOMBO JAMA'AH</h1><p>Aplikasi pondok pesantren untuk mengelola data jama'ah per kelas, merekap pelanggaran mingguan, bulanan dan tahunan, serta melihat jadwal sholat harian. Aktifkan JavaScript untuk masuk.</p></div></noscript>
 <div id="app">
 <aside id="sb">
  <div class="logo"><span class="lm">K</span><span class="lt"><b>KOMBO</b><small>JAMA'AH</small></span></div>
@@ -387,8 +395,8 @@ dialog[open]::backdrop{animation:fadeIn .3s}
  <svg class="lg-mark" viewBox="0 0 64 64" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-label="Logo Kombo Jama'ah"><path pathLength="1" d="M32 6c-5 4-8 8-8 13h16c0-5-3-9-8-13z"/><path pathLength="1" d="M6 30c8-2 17-1 26 4 9-5 18-6 26-4v22c-8-2-17-1-26 4-9-5-18-6-26-4z"/><path pathLength="1" d="M32 34v22"/></svg>
  <div class="lg-brand">KOMBO JAMA'AH</div>
  <p class="lg-hello">Selamat datang di platform<br><b>Kombo Jama'ah</b></p>
+ <p class="lg-desc">Aplikasi pondok pesantren untuk mengelola data jama'ah per kelas, merekap pelanggaran mingguan, bulanan dan tahunan, serta melihat jadwal sholat harian.</p>
  <div class="lg-ceo"><small>CEO</small><span>Latif</span></div>
- <p style="text-align:center;margin-top:14px;font-size:13px"><a href="tentang.html" style="color:#9fd4c2">Tentang aplikasi</a></p>
  <div class="lg-reveal"><div class="lg-inner">
   <form class="lg-form" onsubmit="doLogin();return false">
    <div class="lg-f"><input id="lg-u" placeholder=" " autocomplete="username" autocapitalize="none" required><label for="lg-u">Username</label></div>
@@ -484,10 +492,10 @@ return{
 
 <script>
 const KLS=['VII','VIII','IX','X','XI','XII'];
-const GR=['X','XI'];
-const UN=['VII','VIII','IX','X-WK','X-NW','XI-WK','XI-NW','XI-PL','XII'];
-const GN={WK:'WALI KAMAR',NW:'NON WAKA',PL:'PELAKSANA'};
-const GRP={X:['WK','NW'],XI:['WK','NW','PL']};
+const GR=['X','XI','XII'];
+const GRP={X:['WK','NW'],XI:['WK','NW','PL','SC'],XII:['WK','NW','PL','SC']};
+const UN=['VII','VIII','IX','X-WK','X-NW','XI-WK','XI-NW','XI-PL','XI-SC','XII-WK','XII-NW','XII-PL','XII-SC'];
+const GN={WK:'WALI KAMAR',NW:'NON WAKA',PL:'PELAKSANA',SC:'SCIENCE'};
 const lbl=u=>{const[a,g]=u.split('-');return 'Kelas '+a+(g?' – '+(GN[g]||g):'')};
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const P={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M18 14c2.5.3 4 2.2 4 5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',school:'<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',chart:'<path d="M5 21V10M12 21V4M19 21v-8"/>',grad:'<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',chev:'<path d="M9 6l6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',refresh:'<path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/>'};
@@ -500,8 +508,9 @@ try{D=JSON.parse(localStorage.getItem('kj'))}catch(e){}
 D=D||{members:[],records:[],sheet:{},codes:[{k:'TS',ket:'Telat Subuh'},{k:'TD',ket:'Telat Dluha'},{k:'TDRS',ket:''},{k:'TA',ket:'Telat Asar'},{k:'TM',ket:'Telat Maghrib'},{k:'TI',ket:''},{k:'TBM',ket:''},{k:'TBS',ket:''},{k:'A',ket:''}],user:'Pengurus Pondok Pesantren',theme:'dark'};
 const save=()=>{if(D.sync)D.sync.dirty=true;try{localStorage.setItem('kj',JSON.stringify(D))}catch(e){alert('Penyimpanan penuh/tidak tersedia')}queueSync()};
 D.sheet=D.sheet||{};
-D.members.forEach(m=>{if(m.kelas==='X'||m.kelas==='XI')m.kelas+='-NW'});
-Object.keys(D.sheet).forEach(q=>{const p=q.split('|');if(p[0]==='X'||p[0]==='XI'){p[0]+='-NW';D.sheet[p.join('|')]=D.sheet[q];delete D.sheet[q]}});
+function migr(){D.members.forEach(m=>{if(m.kelas==='X'||m.kelas==='XI'||m.kelas==='XII')m.kelas+='-NW'});
+Object.keys(D.sheet).forEach(q=>{const p=q.split('|');if(p[0]==='X'||p[0]==='XI'||p[0]==='XII'){p[0]+='-NW';D.sheet[p.join('|')]=D.sheet[q];delete D.sheet[q]}})}
+migr();
 
 /* ===== SUARA: "ting" + musik intro ===== */
 let AC=null,SND=localStorage.getItem('kjsnd')!=='0',ANIM=1,dir=1,MU=null;
@@ -561,11 +570,11 @@ function expSheet(k,b){const r=['Nama,'+[1,2,3,4].map(w=>`"Minggu ${w} Pelanggar
  klsMem(k).forEach(m=>r.push('"'+m.nama.replace(/"/g,'""')+'",'+[0,1,2,3].map(w=>{const v=D.sheet[key(k,b,w,m.id)]||'';return`"${v}",${tok(v).length}`}).join(',')));
  dl(`${BLN[b]}-kelas-${k}.csv`,r.join('\n'),'text/csv')}
 
-const GAS=`// KOMBO JAMA'AH - Sinkron langsung ke sheet kelas (VII, VIII, IX, X-WK, X-NW, XI-WK, XI-NW, XI-PL, XII)
+const GAS=`// KOMBO JAMA'AH - Sinkron langsung ke sheet kelas (VII, VIII, IX, X-WK, X-NW, XI-WK, XI-NW, XI-PL, XI-SC, XII-WK, XII-NW, XII-PL, XII-SC)
 // LOGIN: semua permintaan butuh token. Akun ada di sheet tersembunyi USERS (password di-hash). Admin = semua kelas, pengurus = kelas tertentu saja.
 // Nama dibaca dari tabel JANUARI tiap sheet kelas. Kode pelanggaran dibaca dari kolom Minggu 1-4 di 12 bulan.
 // Kolom Jml, Total, REKAP, dan bulan Feb-Des (nama) berisi rumus, jadi tidak pernah ditimpa.
-var KELAS = ['VII', 'VIII', 'IX', 'X-WK', 'X-NW', 'XI-WK', 'XI-NW', 'XI-PL', 'XII'];
+var KELAS = ['VII', 'VIII', 'IX', 'X-WK', 'X-NW', 'XI-WK', 'XI-NW', 'XI-PL', 'XI-SC', 'XII-WK', 'XII-NW', 'XII-PL', 'XII-SC'];
 var BLN = ['JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'];
 var MAXROW = 40;
 
@@ -693,6 +702,7 @@ function doPost(e) {
     if (q.act === 'login') return apiLogin(ss, q);
     var me = whoami(ss, q.token);
     if (!me) return out({ ok: false, auth: false, error: 'Sesi habis, silakan masuk lagi' });
+    if (q.act === 'ver') return out({ ok: true, v: 2 });
     var isAd = me.role === 'admin';
     var allowed = isAd ? KELAS : me.kelas.filter(function (k) { return KELAS.indexOf(k) >= 0; });
     if (q.act === 'pull') return apiPull(ss, allowed);
@@ -766,12 +776,13 @@ function apiPull(ss, allowed) {
 // Kirim data: hanya kelas yang diizinkan; pengaturan kode hanya dari admin
 function apiPush(ss, isAd, allowed, d) {
   if (isAd) saveMeta(ss, { codes: d.codes, user: d.user });
-  var warn = writeClasses(ss, d, allowed);
+  var rep = isAd && d.replace === true;
+  var warn = writeClasses(ss, d, allowed, rep);
   if (warn.length) return out({ ok: false, error: 'Tersimpan sebagian: ' + warn.join('; ') });
-  return out({ ok: true, time: new Date().toISOString() });
+  return out({ ok: true, replaced: rep, time: new Date().toISOString() });
 }
 
-function writeClasses(ss, d, allowed) {
+function writeClasses(ss, d, allowed, replace) {
   var warn = [], byClass = {};
   (d.members || []).forEach(function (m) { (byClass[m.kelas] = byClass[m.kelas] || []).push(m); });
   KELAS.forEach(function (k) {
@@ -783,6 +794,26 @@ function writeClasses(ss, d, allowed) {
     var blocks = findBlocks(data);
     var jan = blocks[0];
     if (!jan || jan.nama < 0) { warn.push('tabel JANUARI di sheet ' + k + ' tidak ditemukan'); return; }
+
+    // Naik kelas: arsipkan sheet lama (tersembunyi), lalu kosongkan nama dan semua kode pelanggaran
+    if (replace) {
+      var arName = 'ARSIP-' + new Date().getFullYear() + '-' + k;
+      if (!ss.getSheetByName(arName)) { var cp = sh.copyTo(ss); cp.setName(arName); cp.hideSheet(); }
+      if (jan.n > 0) {
+        sh.getRange(jan.start + 1, jan.nama + 1, jan.n, 1).clearContent();
+        for (var z = 0; z < jan.n; z++) data[jan.start + z][jan.nama] = '';
+      }
+      Object.keys(blocks).forEach(function (b0) {
+        var bk = blocks[b0];
+        if (bk.n < 1) return;
+        for (var w0 = 0; w0 < 4; w0++) {
+          var c0 = bk.wk[w0];
+          if (c0 === undefined) continue;
+          sh.getRange(bk.start + 1, c0 + 1, bk.n, 1).clearContent();
+          for (var z2 = 0; z2 < bk.n; z2++) data[bk.start + z2][c0] = '';
+        }
+      });
+    }
 
     // nama -> nomor urut baris (0 = baris pertama tabel); baris kosong dipakai untuk nama baru
     var rowOf = {}, empty = [];
@@ -857,8 +888,10 @@ function logout(silent){if(!silent&&!confirm((D.sync.dirty?'Ada perubahan yang b
 function queueSync(){if(S){clearTimeout(syTm);syTm=setTimeout(push,3000)}}
 function saveSy(){SY().url=$('sy-url').value.trim();localStorage.setItem('kj',JSON.stringify(D));setSt('URL disimpan.')}
 async function push(){if(!S)return;setSt('Mengirim ke Google Sheets...');
- try{await api('push',{data:isAd()?{members:D.members,codes:D.codes,sheet:D.sheet,user:D.user}:{members:D.members,sheet:D.sheet}});
-  const y=SY();y.last=new Date().toLocaleString('id-ID');y.dirty=false;localStorage.setItem('kj',JSON.stringify(D));setSt('Tersinkron: '+y.last)}
+ try{const rp=isAd()&&!!D.sync.replace;
+  const j=await api('push',{data:isAd()?{members:D.members,codes:D.codes,sheet:D.sheet,user:D.user,replace:rp}:{members:D.members,sheet:D.sheet}});
+  if(rp&&!j.replaced)throw new Error('Skrip Google belum versi terbaru. Salin kode skrip baru di Pengaturan > Google Sheets, lalu Deploy versi baru.');
+  const y=SY();y.last=new Date().toLocaleString('id-ID');y.dirty=false;if(rp)y.replace=false;localStorage.setItem('kj',JSON.stringify(D));setSt('Tersinkron: '+y.last)}
  catch(e){setSt('Gagal: '+e.message)}}
 async function pull(silent){if(!S)return;
  if(!silent&&!confirm('Data di perangkat ini akan diganti dengan data dari Google Sheets. Lanjut?'))return;
@@ -868,7 +901,7 @@ async function pull(silent){if(!S)return;
   if(!j.data){setSt('Belum ada data.');return}
   const y=SY();y.last=new Date().toLocaleString('id-ID');y.dirty=false;
   const same=JSON.stringify([j.data.members,j.data.sheet])===JSON.stringify([D.members,D.sheet]);
-  D.members=j.data.members||[];D.codes=j.data.codes||D.codes;D.sheet=j.data.sheet||{};D.user=S.name;
+  D.members=j.data.members||[];D.codes=j.data.codes||D.codes;D.sheet=j.data.sheet||{};D.user=S.name;migr();
   localStorage.setItem('kj',JSON.stringify(D));if(!same||!silent)render();setSt('Data diperbarui: '+y.last)}
  catch(e){setSt('Gagal: '+e.message)}}
 function refresh(){if(D.sync.dirty){alert('Ada perubahan yang belum terkirim, tunggu sinkron dulu.');return}pull(true)}
@@ -889,7 +922,7 @@ function editUser(i){const x=i==null?{u:'',role:'kelas',kelas:[]}:US[i];
 async function delUser(i){if(!confirm('Hapus pengguna '+US[i].u+'?'))return;try{await api('delUser',{u:US[i].u});loadUsers()}catch(x){alert(x.message)}}
 function copyGas(){navigator.clipboard.writeText(GAS).then(()=>setSt('Kode skrip disalin.'),()=>setSt('Gagal menyalin, salin manual dari file kombo-sheets.gs'))}
 function sheetsUI(){const y=SY();return`<div class="card"><div class="sec" style="margin-top:0">Langkah menyiapkan</div>
-<ol style="padding-left:20px;line-height:1.8;font-size:14px"><li>Buka Google Sheet kelasmu, lalu <b>Ekstensi → Apps Script</b>.</li><li>Hapus isinya, klik <b>Salin Kode Skrip</b>, tempel.</li><li><b>Deploy → Kelola deployment</b> → ikon pensil → Versi: <b>Versi baru</b> → Deploy (URL lama tetap sama). Jika baru pertama: Deployment baru → Web app, jalankan sebagai <b>Saya</b>, akses <b>Siapa saja</b>.</li><li>Tempel URL <code>/exec</code> di bawah (atau isi <code>const API</code> di file HTML supaya pengurus kelas tidak perlu mengisinya).</li><li>Login pertama kali: <b>admin</b> / <b>admin123</b>. Segera ganti di tab Pengguna &amp; Akses.</li></ol>
+<ol style="padding-left:20px;line-height:1.8;font-size:14px"><li>Buka Google Sheet kelasmu, lalu <b>Ekstensi → Apps Script</b>.</li><li>Hapus isinya, klik <b>Salin Kode Skrip</b>, tempel.</li><li><b>Deploy → Kelola deployment</b> → ikon pensil → Versi: <b>Versi baru</b> → Deploy (URL lama tetap sama). Jika baru pertama: Deployment baru → Web app, jalankan sebagai <b>Saya</b>, akses <b>Siapa saja</b>.</li><li>Tempel URL <code>/exec</code> di bawah (atau isi <code>const API</code> di file HTML supaya pengurus kelas tidak perlu mengisinya).</li><li>Sheet kelas baru: buat sheet <b>XI-SC</b>, <b>XII-WK</b>, <b>XII-PL</b>, <b>XII-SC</b>, dan ganti nama sheet <b>XII</b> menjadi <b>XII-NW</b> (salin dari sheet kelas lain lalu kosongkan nama-namanya).</li><li>Login pertama kali: <b>admin</b> / <b>admin123</b>. Segera ganti di tab Pengguna &amp; Akses.</li></ol>
 <div class="row"><button class="btn s" onclick="copyGas()">Salin Kode Skrip</button></div>
 <label class="mu">URL Web App</label><input id="sy-url" value="${esc(y.url)}" placeholder="https://script.google.com/macros/s/.../exec" style="margin:6px 0 12px">
 <div class="row"><button class="btn" onclick="saveSy()">Simpan</button><button class="btn s" onclick="push()">⬆️ Kirim ke Sheets</button><button class="btn s" onclick="pull()">Ambil dari Sheets</button></div>
@@ -911,12 +944,6 @@ function render(){
  $('back').style.display=stack.length>1?'':'none';
  const V=views[c.r];const o=V(c);$('ttl').textContent=o[0];$('view').innerHTML=o[1];scrollTo({top:0,behavior:'instant'});sndIcon();if(ANIM){ANIM=0;anim()}
 }
-function inSc(k,sc){return !sc||(sc.includes('-')?k===sc:(k===sc||k.startsWith(sc+'-')))}
-function scopeOpts(){const o=[['','Semua kelas']];KLS.filter(canG).forEach(a=>{o.push([a,'Angkatan '+a]);(GRP[a]||[]).forEach(g=>{if(canK(a+'-'+g))o.push([a+'-'+g,'– '+lbl(a+'-'+g)])})});return o}
-function aggr(L,months,weeks,colBy){const t={},per={},bd={};let all=0;
- L.forEach(m=>months.forEach(bm=>weeks.forEach(wk=>tok(D.sheet[key(m.kelas,bm,wk,m.id)]).forEach(x=>{t[x]=(t[x]||0)+1;per[m.id]=(per[m.id]||0)+1;all++;if(colBy){const o=bd[x]||(bd[x]={}),cl=colBy==='b'?bm:wk;o[cl]=(o[cl]||0)+1}}))));
- return{t,per,all,bd}}
-function rk(f,v){cur()[f]=v;render()}
 const views={
 sholat(){return SHOL.view()},
 dash(){
@@ -937,7 +964,7 @@ dash(){
  ${isAd()?`<button onclick="go('set')"><span class="ico">${ic('settings')}</span><span><b>Pengaturan</b><small>Pengguna, kode &amp; backup</small></span>${ic('chev')}</button>`:`<button onclick="logout()"><span class="ico">${ic('out')}</span><span><b>Keluar</b><small>Akhiri sesi</small></span>${ic('chev')}</button>`}
  </div>`]},
 jamaah(){return["Jama'ah",`<div class="grid">${KLSV().map(k=>`<div class="card c" onclick="${GR.includes(k)?`go('grup',{g:'${k}'})`:`go('kelas',{k:'${k}'})`}"><span class="ci2">${ic('grad')}</span><div>Kelas ${k}</div><div class="mu">${D.members.filter(m=>m.kelas===k||m.kelas.startsWith(k+'-')).length} anggota</div><span class="ar">${ic('arrow')}</span></div>`).join('')}</div>`]},
-grup(c){return['Kelas '+c.g,`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${(c.g==='XI'?['WK','NW','PL']:['WK','NW']).filter(t=>canK(c.g+'-'+t)).map(t=>`<div class="card c" onclick="go('kelas',{k:'${c.g}-${t}'})"><span class="ci2">${ic('school')}</span><div>${GN[t]}</div><div class="mu">${klsMem(c.g+'-'+t).length} anggota</div></div>`).join('')}</div>`]},
+grup(c){return['Kelas '+c.g,`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${(GRP[c.g]||[]).filter(t=>canK(c.g+'-'+t)).map(t=>`<div class="card c" onclick="go('kelas',{k:'${c.g}-${t}'})"><span class="ci2">${ic('school')}</span><div>${GN[t]}</div><div class="mu">${klsMem(c.g+'-'+t).length} anggota</div></div>`).join('')}</div>`]},
 kelas(c){return[''+lbl(c.k),`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"><div class="card c" onclick="go('bulan',{k:'${c.k}'})"><span class="ci2">${ic('alert')}</span>Pelanggaran</div><div class="card c" onclick="go('anggota',{k:'${c.k}'})"><span class="ci2">${ic('users')}</span>Daftar Anggota</div><div class="card c" onclick="go('rekap',{sc:'${c.k}',p:'m',keep:1})"><span class="ci2">${ic('chart')}</span>Rekap</div></div>`]},
 bulan(c){return['Pelanggaran – '+lbl(c.k),`<div class="grid">${BLN.map((b,i)=>`<div class="card c" onclick="go('sheet',{k:'${c.k}',b:${i}})"><span class="ci2">${ic('cal')}</span>${b}</div>`).join('')}</div>`]},
 sheet(c){
@@ -977,12 +1004,12 @@ anggota(c){
  const k=c.k,q=(c.q||'').toLowerCase();
  let L=D.members.filter(m=>(!k||m.kelas===k)&&canK(m.kelas)&&m.nama.toLowerCase().includes(q));
  L.sort((a,b)=>UN.indexOf(a.kelas)-UN.indexOf(b.kelas)||a.nama.localeCompare(b.nama));
- return['Daftar Anggota'+(k?' – '+lbl(k):''),`<div class="row"><input id="q" placeholder="Cari nama..." value="${esc(c.q||'')}" oninput="cur().q=this.value;search()"><button class="btn" onclick="editMem('${k||''}')">${ic('plus')}Tambah</button></div>
+ return['Daftar Anggota'+(k?' – '+lbl(k):''),`<div class="row"><input id="q" placeholder="Cari nama..." value="${esc(c.q||'')}" oninput="cur().q=this.value;search()"><button class="btn" onclick="editMem('${k||''}')">${ic('plus')}Tambah</button><button class="btn s" onclick="bulkMem('${k||''}')">Tambah Banyak</button></div>
  <div class="tw"><table><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Aksi</th></tr>
  ${L.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.nama)}</td><td>${lbl(m.kelas).replace('Kelas ','')}</td><td><button class="btn s" onclick="editMem('${k||''}','${m.id}')">${ic('edit')}</button> <button class="btn d" onclick="delMem('${m.id}')">${ic('trash')}</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada anggota.</td></tr>'}</table></div>`]},
 set(c){
  const t=c.t||'pengguna';
- const tabs=[['pengguna','Pengguna & Akses'],['kode','Kode Pelanggaran'],['akun','Tampilan'],['simpan','Penyimpanan'],['backup','Backup & Ekspor'],['sheets','Google Sheets']];
+ const tabs=[['pengguna','Pengguna & Akses'],['kode','Kode Pelanggaran'],['akun','Tampilan'],['simpan','Penyimpanan'],['backup','Backup & Ekspor'],['sheets','Google Sheets'],['naik','Naik Kelas']];
  let b='';
  if(t==='pengguna'){b='<div id="ulist" class="mu">Memuat...</div>';setTimeout(loadUsers,0)}
  if(t==='kode')b=`<div class="row"><button class="btn" onclick="editCode()">${ic('plus')}Tambah Kode</button></div><div class="tw"><table><tr><th>Kode</th><th>Keterangan</th><th>Aksi</th></tr>${D.codes.map((q,i)=>`<tr><td>${esc(q.k)}</td><td>${esc(q.ket)}</td><td><button class="btn s" onclick="editCode(${i})">${ic('edit')}</button> <button class="btn d" onclick="delCode(${i})">${ic('trash')}</button></td></tr>`).join('')}</table></div>`;
@@ -990,8 +1017,48 @@ set(c){
  if(t==='simpan')b=`<div class="card"><p>Data tersimpan di perangkat ini (browser), tanpa server.</p><p class="mu" style="margin-top:8px">${D.members.length} anggota · ${D.records.length} catatan · ${(JSON.stringify(D).length/1024).toFixed(1)} KB</p><p class="mu" style="margin-top:8px">Data tidak otomatis sinkron antar perangkat. Gunakan Backup untuk memindahkan data.</p></div>`;
  if(t==='backup')b=`<div class="card"><div class="row"><button class="btn" onclick="exp()">Ekspor Backup (JSON)</button><button class="btn s" onclick="expCsv()">Ekspor Pelanggaran (CSV)</button></div><p class="mu" style="margin:8px 0">Pulihkan dari file backup:</p><input type="file" accept=".json" onchange="imp(this.files[0])"></div>`;
  if(t==='sheets')b=sheetsUI();
+ if(t==='naik')b=naikUI();
  return['Pengaturan',`<div class="tabs">${tabs.map(x=>`<button class="btn ${x[0]===t?'':'s'}" onclick="cur().t='${x[0]}';render()">${x[1]}</button>`).join('')}</div>${b}`]}
 };
+function inSc(k,sc){return !sc||(sc.includes('-')?k===sc:(k===sc||k.startsWith(sc+'-')))}
+function scopeOpts(){const o=[['','Semua kelas']];KLS.filter(canG).forEach(a=>{o.push([a,'Angkatan '+a]);(GRP[a]||[]).forEach(g=>{if(canK(a+'-'+g))o.push([a+'-'+g,'– '+lbl(a+'-'+g)])})});return o}
+function aggr(L,months,weeks,colBy){const t={},per={},bd={};let all=0;
+ L.forEach(m=>months.forEach(bm=>weeks.forEach(wk=>tok(D.sheet[key(m.kelas,bm,wk,m.id)]).forEach(x=>{t[x]=(t[x]||0)+1;per[m.id]=(per[m.id]||0)+1;all++;if(colBy){const o=bd[x]||(bd[x]={}),cl=colBy==='b'?bm:wk;o[cl]=(o[cl]||0)+1}}))));
+ return{t,per,all,bd}}
+function rk(f,v){cur()[f]=v;render()}
+function bulkMem(k){modal('Tambah Banyak Anggota',`<label>Kelas</label><select name="kelas">${UN.filter(canK).map(q=>`<option value="${q}" ${q===k?'selected':''}>${lbl(q)}</option>`).join('')}</select><label>Daftar nama (satu nama per baris)</label><textarea class="ta" name="names" rows="9" placeholder="Ahmad&#10;Budi&#10;Candra"></textarea>`,f=>{
+  const ns=f.names.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!ns.length)return false;
+  const have=new Set(D.members.filter(m=>m.kelas===f.kelas).map(m=>m.nama.toLowerCase()));
+  ns.forEach(n=>{if(!have.has(n.toLowerCase())){have.add(n.toLowerCase());D.members.push({id:uid(),nama:n,kelas:f.kelas})}})})}
+function naikUI(){
+ const n=k=>D.members.filter(m=>m.kelas===k).length,nXII=D.members.filter(m=>m.kelas.startsWith('XII')).length;
+ const so=(id,list,def)=>`<select id="${id}">${list.map(o=>`<option value="${o}" ${o===def?'selected':''}>${lbl(o)}</option>`).join('')}</select>`;
+ const r=(a,b)=>`<div class="nk-r"><div>${a}</div><div class="ar">→</div><div>${b}</div></div>`;
+ return`<div class="card"><div class="sec" style="margin-top:0">Naik Kelas</div>
+ <p class="mu" style="margin-bottom:10px">Semua santri naik satu tingkat. Kelas XII lulus dan dikosongkan, kelas VII kosong untuk diisi santri baru. Atur tujuan kelas X dan IX di bawah bila perlu.</p>
+ ${r(`Kelas XII (${nXII} santri)`,'Lulus, dihapus dari daftar')}
+ ${['WK','NW','PL','SC'].map(g=>r(`${lbl('XI-'+g)} (${n('XI-'+g)})`,lbl('XII-'+g))).join('')}
+ ${r(`${lbl('X-WK')} (${n('X-WK')})`,so('nk-xwk',['XI-WK','XI-NW','XI-PL','XI-SC'],'XI-WK'))}
+ ${r(`${lbl('X-NW')} (${n('X-NW')})`,so('nk-xnw',['XI-WK','XI-NW','XI-PL','XI-SC'],'XI-NW'))}
+ ${r(`Kelas IX (${n('IX')})`,so('nk-ix',['X-WK','X-NW'],'X-NW'))}
+ ${r(`Kelas VIII (${n('VIII')})`,'Kelas IX')}
+ ${r(`Kelas VII (${n('VII')})`,'Kelas VIII')}
+ ${r('Kelas VII','Kosong, siap diisi santri baru')}
+ <div class="row" style="margin-top:16px"><button class="btn" onclick="doNaik()">Jalankan Naik Kelas</button></div>
+ <p class="mu" style="font-size:12.5px">Sebelum berjalan, backup JSON diunduh otomatis. Di Google Sheets, sheet tiap kelas disalin dulu ke sheet tersembunyi ARSIP-tahun-kelas, lalu nama dan semua catatan pelanggaran dikosongkan untuk tahun ajaran baru. Untuk melihat arsip, tampilkan sheet tersembunyi lewat menu Lihat.</p></div>`}
+async function doNaik(){
+ if(!isAd())return;
+ const lulus=D.members.filter(m=>m.kelas.startsWith('XII')).length;
+ if(!confirm('NAIK KELAS\n\n• Kelas XII ('+lulus+' santri) dihapus dari daftar (lulus)\n• Kelas lain naik satu tingkat sesuai tabel\n• Kelas VII dikosongkan\n• Semua catatan pelanggaran dikosongkan untuk tahun ajaran baru\n• Sheet kelas lama diarsipkan otomatis di Google Sheets\n• Backup JSON diunduh otomatis\n\nLanjutkan?'))return;
+ const MAP={'XI-WK':'XII-WK','XI-NW':'XII-NW','XI-PL':'XII-PL','XI-SC':'XII-SC','X-WK':$('nk-xwk').value,'X-NW':$('nk-xnw').value,'IX':$('nk-ix').value,'VIII':'IX','VII':'VIII'};
+ setSt('Memeriksa skrip Google...');
+ try{await api('ver')}catch(e){alert('Skrip Google belum versi terbaru, naik kelas dibatalkan.\n\nBuka Pengaturan > Google Sheets, salin kode skrip baru, tempel di Apps Script, lalu Deploy > Kelola deployment > Versi baru.\n\n('+e.message+')');return}
+ exp();
+ D.members=D.members.filter(m=>MAP[m.kelas]).map(m=>({...m,kelas:MAP[m.kelas]}));
+ D.sheet={};D.records=[];D.sync.replace=true;
+ save();clearTimeout(syTm);await push();
+ stack=[{r:'set',t:'naik'}];render();
+ alert(D.sync.replace?'Perubahan sudah dibuat di perangkat ini tapi BELUM terkirim ke Google Sheets ('+syMsg+').\n\nBuka Pengaturan > Google Sheets lalu klik Kirim ke Sheets.':'Naik kelas selesai. Kelas VII kini kosong, silakan isi santri baru lewat Daftar Anggota > Tambah Banyak.')}
 function search(){const c=cur(),q=(c.q||'').toLowerCase();const el=$('q');const p=el.selectionStart;const o=views.anggota(c);$('view').innerHTML=o[1];const n=$('q');n.focus();n.setSelectionRange(p,p)}
 function editRec(k,b,w,id){
  const x=id?D.records.find(r=>r.id===id):{};const L=klsMem(k);
@@ -1052,6 +1119,5 @@ autoPull();
  setInterval(spawn,1500);setTimeout(spawn,600);setTimeout(spawn,1100);
 })();
 </script>
-<script src="publik.js"></script>
 </body>
 </html>
