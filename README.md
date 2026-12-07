@@ -12,7 +12,7 @@ dari HP maupun komputer, dan bisa dipasang di layar utama (PWA).
 - **Login per akun.** Admin melihat semua kelas, pengurus hanya melihat kelas yang menjadi tanggung jawabnya.
 - **Data jama'ah per kelas.** Tambah, ubah, hapus, dan cari anggota.
 - **Catatan pelanggaran.** Tabel 12 bulan, 4 minggu per bulan. Ketik kode pelanggaran dipisah koma (contoh `TDRS,TA,TS`), jumlah dihitung otomatis.
-- **Rekap bulanan** per kelas dan **ekspor CSV**.
+- **Rekap pelanggaran** mingguan, bulanan, dan tahunan, per kelas, per angkatan, atau semua kelas. Isinya total, peringkat kode, 5 santri pelanggaran terbanyak, ringkasan per angkatan, dan rincian per minggu/bulan. Tersedia juga **ekspor CSV**.
 - **Jadwal sholat** dengan hitung mundur ke sholat berikutnya, sholat sunnah (Dhuha, Tahajjud, Witir), puasa sunnah, dan tanggal Hijriah. Sumber: Aladhan, metode Kemenag RI. Pilih kota atau pakai lokasi perangkat.
 - **Sinkron Google Sheets** otomatis: data terkirim 3 detik setelah ada perubahan dan diambil ulang tiap 1 menit.
 - Tema gelap / terang, jam digital, dan efek suara (bisa dimatikan).

@@ -343,6 +343,14 @@ dialog[open]::backdrop{animation:fadeIn .3s}
 .sh-strip{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:20px;cursor:pointer}.sh-strip>div{flex:1}.sh-strip b{display:block}
 .sh-strip .ico{width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--pr);display:grid;place-items:center;flex:none}
 @media(max-width:800px){.sh-hero{padding:20px}.sh-cd{font-size:34px}.sh-r{grid-template-columns:84px 1fr auto;padding:12px 14px}}
+/* ===== REKAP ===== */
+.rk-sel{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.rk-sel select{width:auto;min-width:130px}
+.rk-st{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:8px}
+.rk-st .card{padding:16px 18px}.rk-st .big{font-size:28px}
+.rk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);font-weight:700;font-size:13px}
+.rk-n.r1{background:#f5c542;color:#3a2a00}.rk-n.r2{background:#cfd8dc;color:#263238}.rk-n.r3{background:#e0a878;color:#3b2310}
+.rk-b{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;min-width:80px}.rk-b i{display:block;height:100%;background:var(--pr);border-radius:99px}
 </style>
 </head>
 <body>
@@ -351,6 +359,7 @@ dialog[open]::backdrop{animation:fadeIn .3s}
  <div class="logo"><span class="lm">K</span><span class="lt"><b>KOMBO</b><small>JAMA'AH</small></span></div>
  <button class="nav" data-r="dash" onclick="go('dash')"><i data-i="home"></i>Dashboard</button>
  <button class="nav" data-r="jamaah" onclick="go('jamaah')"><i data-i="users"></i>Jama'ah</button>
+ <button class="nav" data-r="rekap" onclick="go('rekap')"><i data-i="chart"></i>Rekap</button>
  <button class="nav" data-r="sholat" onclick="go('sholat')"><i data-i="moon"></i>Jadwal Sholat</button>
  <button class="nav" data-r="set" onclick="go('set')"><i data-i="settings"></i>Pengaturan</button>
  <button class="nav" onclick="logout()"><i data-i="out"></i>Keluar</button>
@@ -478,6 +487,7 @@ const KLS=['VII','VIII','IX','X','XI','XII'];
 const GR=['X','XI'];
 const UN=['VII','VIII','IX','X-WK','X-NW','XI-WK','XI-NW','XI-PL','XII'];
 const GN={WK:'WALI KAMAR',NW:'NON WAKA',PL:'PELAKSANA'};
+const GRP={X:['WK','NW'],XI:['WK','NW','PL']};
 const lbl=u=>{const[a,g]=u.split('-');return 'Kelas '+a+(g?' – '+(GN[g]||g):'')};
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 const P={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M18 14c2.5.3 4 2.2 4 5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',school:'<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',chart:'<path d="M5 21V10M12 21V4M19 21v-8"/>',grad:'<path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/>',chev:'<path d="M9 6l6 6-6 6"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',moon:'<path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',refresh:'<path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/>'};
@@ -536,7 +546,7 @@ function hideLogin(){const l=$('login');l.style.transition='opacity .5s ease';l.
 let stack=[{r:'dash'}];
 const cur=()=>stack[stack.length-1];
 function go(r,p={}){ting(0);ANIM=1;dir=1;if(S&&!isAd()&&(r==='dash'||(r==='jamaah'&&S.kelas.length===1))){stack=[home()];drawer(0);render();return}
- stack=(r==='dash'||r==='jamaah'||r==='set'||r==='sholat')&&!p.keep?[{r,...p}]:[...stack,{r,...p}];drawer(0);render()}
+ stack=(r==='dash'||r==='jamaah'||r==='set'||r==='sholat'||r==='rekap')&&!p.keep?[{r,...p}]:[...stack,{r,...p}];drawer(0);render()}
 function back(){if(stack.length>1){ting(1);ANIM=1;dir=-1;stack.pop();render()}}
 function drawer(o){$('sb').classList.toggle('open',!!o);$('shade').classList.toggle('open',!!o)}
 function theme(){ting(0);const h=document.documentElement;h.classList.add('tt');setTimeout(()=>h.classList.remove('tt'),500);D.theme=D.theme==='dark'?'light':'dark';save();document.documentElement.dataset.t=D.theme}
@@ -901,6 +911,12 @@ function render(){
  $('back').style.display=stack.length>1?'':'none';
  const V=views[c.r];const o=V(c);$('ttl').textContent=o[0];$('view').innerHTML=o[1];scrollTo({top:0,behavior:'instant'});sndIcon();if(ANIM){ANIM=0;anim()}
 }
+function inSc(k,sc){return !sc||(sc.includes('-')?k===sc:(k===sc||k.startsWith(sc+'-')))}
+function scopeOpts(){const o=[['','Semua kelas']];KLS.filter(canG).forEach(a=>{o.push([a,'Angkatan '+a]);(GRP[a]||[]).forEach(g=>{if(canK(a+'-'+g))o.push([a+'-'+g,'– '+lbl(a+'-'+g)])})});return o}
+function aggr(L,months,weeks,colBy){const t={},per={},bd={};let all=0;
+ L.forEach(m=>months.forEach(bm=>weeks.forEach(wk=>tok(D.sheet[key(m.kelas,bm,wk,m.id)]).forEach(x=>{t[x]=(t[x]||0)+1;per[m.id]=(per[m.id]||0)+1;all++;if(colBy){const o=bd[x]||(bd[x]={}),cl=colBy==='b'?bm:wk;o[cl]=(o[cl]||0)+1}}))));
+ return{t,per,all,bd}}
+function rk(f,v){cur()[f]=v;render()}
 const views={
 sholat(){return SHOL.view()},
 dash(){
@@ -917,16 +933,16 @@ dash(){
  <div class="ql">
  <button onclick="go('jamaah')"><span class="ico">${ic('users')}</span><span><b>Kelola Jama'ah</b><small>Daftar kelas &amp; anggota</small></span>${ic('chev')}</button>
  <button onclick="go('jamaah')"><span class="ico">${ic('cal')}</span><span><b>Input Pelanggaran</b><small>Catat per minggu</small></span>${ic('chev')}</button>
- <button onclick="go('jamaah')"><span class="ico">${ic('chart')}</span><span><b>Lihat Rekap</b><small>Ringkasan bulanan</small></span>${ic('chev')}</button>
+ <button onclick="go('rekap')"><span class="ico">${ic('chart')}</span><span><b>Lihat Rekap</b><small>Ringkasan bulanan</small></span>${ic('chev')}</button>
  ${isAd()?`<button onclick="go('set')"><span class="ico">${ic('settings')}</span><span><b>Pengaturan</b><small>Pengguna, kode &amp; backup</small></span>${ic('chev')}</button>`:`<button onclick="logout()"><span class="ico">${ic('out')}</span><span><b>Keluar</b><small>Akhiri sesi</small></span>${ic('chev')}</button>`}
  </div>`]},
 jamaah(){return["Jama'ah",`<div class="grid">${KLSV().map(k=>`<div class="card c" onclick="${GR.includes(k)?`go('grup',{g:'${k}'})`:`go('kelas',{k:'${k}'})`}"><span class="ci2">${ic('grad')}</span><div>Kelas ${k}</div><div class="mu">${D.members.filter(m=>m.kelas===k||m.kelas.startsWith(k+'-')).length} anggota</div><span class="ar">${ic('arrow')}</span></div>`).join('')}</div>`]},
 grup(c){return['Kelas '+c.g,`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">${(c.g==='XI'?['WK','NW','PL']:['WK','NW']).filter(t=>canK(c.g+'-'+t)).map(t=>`<div class="card c" onclick="go('kelas',{k:'${c.g}-${t}'})"><span class="ci2">${ic('school')}</span><div>${GN[t]}</div><div class="mu">${klsMem(c.g+'-'+t).length} anggota</div></div>`).join('')}</div>`]},
-kelas(c){return[''+lbl(c.k),`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"><div class="card c" onclick="go('bulan',{k:'${c.k}'})"><span class="ci2">${ic('alert')}</span>Pelanggaran</div><div class="card c" onclick="go('anggota',{k:'${c.k}'})"><span class="ci2">${ic('users')}</span>Daftar Anggota</div></div>`]},
+kelas(c){return[''+lbl(c.k),`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"><div class="card c" onclick="go('bulan',{k:'${c.k}'})"><span class="ci2">${ic('alert')}</span>Pelanggaran</div><div class="card c" onclick="go('anggota',{k:'${c.k}'})"><span class="ci2">${ic('users')}</span>Daftar Anggota</div><div class="card c" onclick="go('rekap',{sc:'${c.k}',p:'m',keep:1})"><span class="ci2">${ic('chart')}</span>Rekap</div></div>`]},
 bulan(c){return['Pelanggaran – '+lbl(c.k),`<div class="grid">${BLN.map((b,i)=>`<div class="card c" onclick="go('sheet',{k:'${c.k}',b:${i}})"><span class="ci2">${ic('cal')}</span>${b}</div>`).join('')}</div>`]},
 sheet(c){
  const L=klsMem(c.k);
- let h=`<div class="row"><button class="btn" onclick="go('rekap',{k:'${c.k}',b:${c.b}})">Rekap Bulanan</button><button class="btn s" onclick="expSheet('${c.k}',${c.b})">Ekspor CSV</button><button class="btn s" onclick="go('anggota',{k:'${c.k}'})">Anggota</button></div><p class="mu" style="margin-bottom:10px">Ketik kode pelanggaran dipisah koma, contoh <b>TDRS,TA,TS</b>. Kolom JUMLAH dihitung otomatis.</p>`;
+ let h=`<div class="row"><button class="btn" onclick="go('rekap',{sc:'${c.k}',p:'m',b:${c.b},keep:1})">Rekap Bulanan</button><button class="btn s" onclick="expSheet('${c.k}',${c.b})">Ekspor CSV</button><button class="btn s" onclick="go('anggota',{k:'${c.k}'})">Anggota</button></div><p class="mu" style="margin-bottom:10px">Ketik kode pelanggaran dipisah koma, contoh <b>TDRS,TA,TS</b>. Kolom JUMLAH dihitung otomatis.</p>`;
  const T=BLN[c.b]+' – '+lbl(c.k);
  if(!L.length)return[T,h+'<div class="empty">Belum ada anggota di kelas ini. Tambahkan dulu di Daftar Anggota.</div>'];
  const W=[0,1,2,3];
@@ -936,13 +952,27 @@ sheet(c){
  setTimeout(()=>upd(c.k,c.b),0);
  return[T,h]},
 rekap(c){
- const t={};
- klsMem(c.k).forEach(m=>[0,1,2,3].forEach(w=>tok(D.sheet[key(c.k,c.b,w,m.id)]).forEach(x=>t[x]=(t[x]||0)+1)));
- const ks=[...new Set([...D.codes.map(q=>q.k),...Object.keys(t)])];
- const all=Object.values(t).reduce((a,b)=>a+b,0);
- return[`Rekap Bulanan – ${BLN[c.b]}`,`<p class="mu" style="margin-bottom:12px">${lbl(c.k)} · gabungan Minggu 1–4 · hanya berdasarkan kode</p><div class="tw"><table><tr><th>Kode Pelanggaran</th><th>Total</th></tr>
- ${ks.map(k=>{const cd=D.codes.find(q=>q.k===k);return`<tr><td>${esc(k)}${cd&&cd.ket?' – '+esc(cd.ket):''}</td><td>${t[k]||0}</td></tr>`}).join('')}
- <tr class="tot"><td>Total Keseluruhan</td><td>${all}</td></tr></table></div>`]},
+ const opts=scopeOpts(),sc=opts.some(o=>o[0]===c.sc)?c.sc:'',p=c.p||'m',b=c.b==null?new Date().getMonth():+c.b,w=c.w==null?0:+c.w;
+ const L=D.members.filter(m=>canK(m.kelas)&&inSc(m.kelas,sc));
+ const months=p==='y'?[0,1,2,3,4,5,6,7,8,9,10,11]:[b],weeks=p==='w'?[w]:[0,1,2,3];
+ const cb=p==='y'?'b':p==='m'?'w':'',R=aggr(L,months,weeks,cb);
+ const ks=Object.keys(R.t).sort((x,y)=>R.t[y]-R.t[x]||x.localeCompare(y));
+ const top=L.filter(m=>R.per[m.id]).sort((x,y)=>R.per[y.id]-R.per[x.id]||x.nama.localeCompare(y.nama)).slice(0,5);
+ const mk=(id,arr,v)=>`<select onchange="rk('${id}',this.value)">${arr.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
+ const lab=p==='w'?`Minggu ${w+1} · ${BLN[b]}`:p==='m'?BLN[b]:'Setahun (Januari–Desember)';
+ const scL=(opts.find(o=>o[0]===sc)||['','Semua kelas'])[1].replace(/^– /,'');
+ const head=`<div class="rk-sel">${mk('sc',opts,sc)}${mk('p',[['w','Mingguan'],['m','Bulanan'],['y','Tahunan']],p)}${p!=='y'?mk('b',BLN.map((x,i)=>[i,x]),b):''}${p==='w'?mk('w',[0,1,2,3].map(i=>[i,'Minggu '+(i+1)]),w):''}</div><p class="mu" style="margin-bottom:14px">${esc(scL)} · ${lab}. Rekap bulanan otomatis menjumlahkan Minggu 1–4 dan rekap tahunan menjumlahkan Januari–Desember. Minggu yang belum diisi dihitung 0, lalu bertambah sendiri begitu diisi.</p>`;
+ const stat=`<div class="rk-st"><div class="card"><div class="big">${R.all}</div><div class="mu">Total pelanggaran</div></div><div class="card"><div class="big">${Object.keys(R.per).length}<span class="mu"> / ${L.length}</span></div><div class="mu">Santri yang melanggar</div></div><div class="card"><div class="big" style="font-size:22px">${ks[0]?esc(ks[0])+' · '+R.t[ks[0]]:'–'}</div><div class="mu">Pelanggaran terbanyak</div></div></div>`;
+ if(!R.all)return['Rekap',head+stat+'<div class="empty">Belum ada pelanggaran pada periode ini.</div>'];
+ const mx=R.t[ks[0]]||1,rb=i=>`<span class="rk-n ${i<3?'r'+(i+1):''}">${i+1}</span>`;
+ const rank=`<div class="sec">Peringkat Kode Pelanggaran</div><div class="tw"><table><tr><th>#</th><th>Kode</th><th>Jumlah</th><th></th></tr>${ks.map((k,i)=>{const cd=D.codes.find(q=>q.k===k);return`<tr><td>${rb(i)}</td><td>${esc(k)}${cd&&cd.ket?' – '+esc(cd.ket):''}</td><td><b>${R.t[k]}</b></td><td style="width:32%"><div class="rk-b"><i style="width:${Math.round(R.t[k]/mx*100)}%"></i></div></td></tr>`}).join('')}<tr class="tot"><td></td><td>Total</td><td>${R.all}</td><td></td></tr></table></div>`;
+ const tp=`<div class="sec">5 Santri Pelanggaran Terbanyak</div><div class="tw"><table><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Jumlah</th></tr>${top.map((m,i)=>`<tr><td>${rb(i)}</td><td>${esc(m.nama)}</td><td>${lbl(m.kelas).replace('Kelas ','')}</td><td><b>${R.per[m.id]}</b></td></tr>`).join('')}</table></div>`;
+ const ang=sc===''?`<div class="sec">Per Angkatan</div><div class="tw"><table><tr><th>Angkatan</th><th>Santri</th><th>Total</th><th>3 kode teratas</th></tr>${KLSV().map(a=>{const La=L.filter(m=>inSc(m.kelas,a)),Ra=aggr(La,months,weeks,''),kk=Object.keys(Ra.t).sort((x,y)=>Ra.t[y]-Ra.t[x]||x.localeCompare(y));return`<tr><td>Kelas ${a}</td><td>${La.length}</td><td>${Ra.all}</td><td>${kk.slice(0,3).map((k,i)=>(i+1)+'. '+esc(k)+' ('+Ra.t[k]+')').join(' &nbsp; ')||'–'}</td></tr>`}).join('')}</table></div>`:'';
+ let bd='';
+ if(cb){const cols=cb==='w'?[0,1,2,3]:[0,1,2,3,4,5,6,7,8,9,10,11],hn=cb==='w'?cols.map(i=>'Minggu '+(i+1)):BLN.map(x=>x.slice(0,3));
+  const ct=cols.map(i=>ks.reduce((a,k)=>a+((R.bd[k]||{})[i]||0),0));
+  bd=`<div class="sec">Rincian ${cb==='w'?'per Minggu':'per Bulan'}</div><div class="tw"><table><tr><th>Kode</th>${hn.map(x=>`<th>${x}</th>`).join('')}<th>Total</th></tr>${ks.map(k=>`<tr><td>${esc(k)}</td>${cols.map(i=>`<td>${(R.bd[k]||{})[i]||'–'}</td>`).join('')}<td><b>${R.t[k]}</b></td></tr>`).join('')}<tr class="tot"><td>Total</td>${ct.map(n=>`<td>${n}</td>`).join('')}<td>${R.all}</td></tr></table></div>`}
+ return['Rekap',head+stat+rank+tp+ang+bd]},
 anggota(c){
  const k=c.k,q=(c.q||'').toLowerCase();
  let L=D.members.filter(m=>(!k||m.kelas===k)&&canK(m.kelas)&&m.nama.toLowerCase().includes(q));
