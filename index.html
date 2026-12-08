@@ -896,7 +896,10 @@ const apiUrl=()=>API||D.sync.url||'';
 let syTm,syMsg='',apBusy=false,US=[];
 function setSt(t){syMsg=t;const e=$('syst');if(e)e.textContent=t}
 async function api(act,extra){const u=apiUrl();if(!u)throw new Error('URL Web App belum diisi');
- const r=await fetch(u,{method:'POST',body:JSON.stringify({act,token:S&&S.token,...extra})});const j=await r.json();
+ let r,t;
+ try{r=await fetch(u,{method:'POST',body:JSON.stringify({act,token:S&&S.token,...extra})});t=await r.text()}
+ catch(x){const er=new Error((x&&x.message)||'gagal');er.net=1;throw er}
+ let j;try{j=JSON.parse(t)}catch(x){throw new Error('Server menjawab bukan JSON (HTTP '+r.status+'). Biasanya akses deployment belum "Siapa saja" atau skrip Apps Script error. Awal respons: '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,120))}
  if(j.auth===false){logout(true);throw new Error(j.error)}
  if(!j.ok)throw new Error(j.error||'gagal');return j}
 function showLogin(){$('login').style.display='flex';$('lg-url-w').style.display=API?'none':'block';$('lg-url').value=apiUrl();$('lg-p').value='';$('lg-e').textContent=''}
@@ -909,7 +912,7 @@ async function doLogin(){ac();const e=$('lg-e'),uv=$('lg-url').value.trim();if(u
   localStorage.setItem('kj',JSON.stringify(D));
   if(document.activeElement)document.activeElement.blur();
   hideLogin();ting(2);stack=[home()];ANIM=1;dir=1;render();await pull(true)}
- catch(x){const net=/fetch|Failed|network|load/i.test(x.message);e.textContent=net?'Tidak bisa terhubung ke server. Cek URL Web App dan internet. Buka file ini langsung di browser (Chrome), bukan dari pratinjau Claude.':x.message;if(net&&!API)$('lg-url-w').style.display='block'}}
+ catch(x){const net=!!x.net;e.textContent=net?'Tidak bisa terhubung ke server ('+x.message+'). Cek URL Web App, akses deployment ("Siapa saja"), dan internet. Buka lewat browser (Chrome), bukan dari pratinjau Claude.':x.message;if(net&&!API)$('lg-url-w').style.display='block'}}
 function logout(silent){if(!silent&&!confirm((D.sync.dirty?'Ada perubahan yang belum terkirim. ':'')+'Keluar dari akun ini?'))return;
  S=null;localStorage.removeItem('kjs');D.members=[];D.sheet={};D.records=[];D.sync.dirty=false;
  try{localStorage.setItem('kj',JSON.stringify(D))}catch(e){}showLogin()}
