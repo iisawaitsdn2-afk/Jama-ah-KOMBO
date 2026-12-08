@@ -358,6 +358,34 @@ dialog[open]::backdrop{animation:fadeIn .3s}
 .nk-r{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
 .nk-r .ar{color:var(--mu);text-align:center}.nk-r select{width:auto;max-width:100%}
 textarea.ta{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--solid);color:var(--tx);font:inherit;font-size:14px}
+
+/* Panduan wajib sebelum masuk aplikasi */
+#kj-guide{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(900px 600px at 15% 10%,#176b61 0%,transparent 55%),linear-gradient(145deg,#071b1a,#0b2928 58%,#102f35);color:#edf8f3;font-family:Poppins,system-ui,sans-serif}
+#kj-guide *{box-sizing:border-box}
+#kj-guide .kg-shell{width:min(620px,100%);border:1px solid rgba(255,255,255,.14);border-radius:26px;background:rgba(11,35,35,.94);box-shadow:0 28px 90px #0008;overflow:hidden}
+#kj-guide .kg-top{padding:24px 26px 18px;border-bottom:1px solid #ffffff18}
+#kj-guide .kg-brand{font-size:12px;letter-spacing:.22em;font-weight:800;color:#a8d9c6}
+#kj-guide .kg-count{float:right;font-size:12px;color:#b9d3c9}
+#kj-guide .kg-progress{height:4px;background:#ffffff18;margin-top:18px;border-radius:9px;overflow:hidden}
+#kj-guide .kg-progress i{display:block;height:100%;width:25%;background:#e9dfc4;transition:width .25s}
+#kj-guide .kg-body{padding:34px 30px 26px;min-height:270px}
+#kj-guide .kg-icon{width:62px;height:62px;border-radius:18px;background:#ffffff12;display:grid;place-items:center;font-size:30px;margin-bottom:22px}
+#kj-guide .kg-eyebrow{font-size:11px;letter-spacing:.16em;color:#a8d9c6;font-weight:800;text-transform:uppercase}
+#kj-guide h1{font-size:clamp(23px,5vw,32px);line-height:1.2;margin:9px 0 12px;color:#fff}
+#kj-guide .kg-desc{font-size:14px;line-height:1.8;color:#c2d8ce;max-width:490px}
+#kj-guide .kg-list{display:grid;gap:10px;margin-top:20px}
+#kj-guide .kg-item{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid #ffffff17;border-radius:13px;background:#ffffff08;font-size:13px;line-height:1.6;color:#e2eee8}
+#kj-guide .kg-item b{color:#e9dfc4}
+#kj-guide .kg-dot{color:#9bd4b7;font-weight:900}
+#kj-guide .kg-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 26px 24px;border-top:1px solid #ffffff18}
+#kj-guide .kg-hint{font-size:11px;color:#9fb9ae}
+#kj-guide button{border:0;border-radius:12px;padding:12px 18px;font:700 13px Poppins,system-ui,sans-serif;cursor:pointer}
+#kj-guide .kg-back{background:#ffffff12;color:#e6f2ec}
+#kj-guide .kg-next{background:linear-gradient(135deg,#e9dfc4,#b9d8c6);color:#102b27;min-width:150px}
+#kj-guide button:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:520px){#kj-guide{padding:12px}#kj-guide .kg-top{padding:20px 20px 15px}#kj-guide .kg-body{padding:27px 21px;min-height:300px}#kj-guide .kg-foot{padding:16px 20px 20px}#kj-guide .kg-hint{max-width:120px;line-height:1.5}}
+@media(prefers-reduced-motion:reduce){#kj-guide *{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1119,5 +1147,6 @@ autoPull();
  setInterval(spawn,1500);setTimeout(spawn,600);setTimeout(spawn,1100);
 })();
 </script>
+<script src="panduan.js"></script>
 </body>
 </html>
