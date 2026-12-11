@@ -387,6 +387,10 @@ textarea.ta{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var
 @media(prefers-reduced-motion:reduce){#kj-guide *{transition:none!important}}
 
 .lg-brand span{font-family:Poppins,system-ui,sans-serif!important;font-size:clamp(11px,2.5vw,15px)!important;font-weight:700;letter-spacing:.12em;line-height:1.4;text-align:center;padding:0 10px;max-width:100%;overflow-wrap:anywhere}
+
+/* Branding CEO: pertahankan gaya emas, sesuaikan teks panjang */
+.lg-brand span{font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive!important;font-size:clamp(20px,5vw,30px)!important;line-height:1.2;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.sb-brand span{font-family:"Great Vibes","Snell Roundhand","Brush Script MT",cursive!important;font-size:22px!important;line-height:1.2;text-align:center;max-width:100%;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -400,7 +404,7 @@ textarea.ta{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var
  <button class="nav" data-r="sholat" onclick="go('sholat')"><i data-i="moon"></i>Jadwal Sholat</button>
  <button class="nav" data-r="set" onclick="go('set')"><i data-i="settings"></i>Pengaturan</button>
  <button class="nav" onclick="logout()"><i data-i="out"></i>Keluar</button>
- <div class="sb-ceo lg-brand"><span>COMBO FEDERATION AND TEAM</span></div>
+ <div class="sb-ceo sb-brand"><small>CEO</small><span>COMBO FEDERATION AND TEAM</span></div>
  <div class="user" id="usr"></div>
 </aside>
 <div id="kfloat" aria-hidden="true"></div>
@@ -425,7 +429,7 @@ textarea.ta{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var
  <div class="lg-brand">KOMBO JAMA'AH</div>
  <p class="lg-hello">Selamat datang di platform<br><b>Kombo Jama'ah</b></p>
  <p class="lg-desc">Aplikasi pondok pesantren untuk mengelola data jama'ah per kelas, merekap pelanggaran mingguan, bulanan dan tahunan, serta melihat jadwal sholat harian.</p>
- <div class="lg-ceo lg-brand"><span>COMBO FEDERATION AND TEAM</span></div>
+ <div class="lg-ceo lg-brand"><small>CEO</small><span>COMBO FEDERATION AND TEAM</span></div>
  <div class="lg-reveal"><div class="lg-inner">
   <form class="lg-form" onsubmit="doLogin();return false">
    <div class="lg-f"><input id="lg-u" placeholder=" " autocomplete="username" autocapitalize="none" required><label for="lg-u">Username</label></div>
