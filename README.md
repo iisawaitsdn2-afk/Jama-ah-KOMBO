@@ -67,6 +67,7 @@ pelanggaran, dan pemulihan dari file backup.
 |---|---|
 | `index.html` | Aplikasi utama |
 | `tentang.html` | Halaman info |
+| `publik.js` | Halaman depan publik: pengenalan, amalan, dan jadwal sholat |
 | `sw.js` | Service worker (PWA) |
 | `manifest.webmanifest` | Konfigurasi PWA |
 | `ikon-512.png` | Ikon aplikasi |
