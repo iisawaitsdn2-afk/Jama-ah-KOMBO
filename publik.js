@@ -107,6 +107,21 @@
     '.pub-grid>.pub-card{flex:1 1 240px;min-width:0}',
     '.pub-card h3{margin:16px 0 6px;font-size:17px;font-weight:700}',
     '.pub-card p{margin:0;font-size:14px;color:#d4eadf}',
+    /* alur kerja */
+    '.pub-diag{overflow-x:auto;margin-top:32px;border:1px solid #2a7a5f;border-radius:24px;padding:12px;background-color:#0a2620;background-image:linear-gradient(rgba(156,201,181,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(156,201,181,.08) 1px,transparent 1px);background-size:32px 32px}',
+    '.pub-host{position:relative;width:1100px;height:560px;margin:0 auto}',
+    '.pub-n{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border:2px solid;border-radius:14px;font-size:12.5px;line-height:18px;color:#d4eadf}',
+    '.pub-n b{font-size:16px;line-height:24px;color:#E7F0EC}',
+    '.pub-n.g{background:rgba(231,240,236,.07);border-color:#9cc9b5}',
+    '.pub-n.a{background:rgba(240,180,41,.14);border-color:#e0a82e}',
+    '.pub-n.gr{background:rgba(34,197,94,.16);border-color:#34d399}',
+    '.pub-n.b{background:rgba(56,189,248,.14);border-color:#67c4e0}',
+    '.pub-n.p{background:rgba(139,92,246,.2);border-color:#a78bfa}',
+    '.pub-n.d{background:rgba(231,240,236,.05);border:2px dashed #9cc9b5}',
+    '.pub-l{position:absolute;font-size:13px;line-height:16px;color:#d4eadf}',
+    '.pub-ar{position:absolute;overflow:visible;fill:none;stroke:#9cc9b5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
+    '.pub-hint{display:none;margin:10px 0 0;font-size:12px;color:#9cc9b5}',
+    '@media(max-width:1180px){.pub-hint{display:block}}',
     /* akses */
     '.pub-role-a{background:linear-gradient(145deg,rgba(31,154,100,.45),rgba(12,43,36,.4));border-color:#35906f}',
     '.pub-role-tag{font-size:13px;font-weight:600;letter-spacing:.12em;color:#5fd6a0}',
@@ -161,6 +176,62 @@
     return '<div class="pub-card"><div class="pub-ico">' + svg(ic, 24) + '</div><h3>' + judul + '</h3><p>' + teks + '</p></div>';
   }
 
+  /* ---------- diagram alur kerja ---------- */
+  function nodeBox(x, y, w, h, kind, judul, baris) {
+    return '<div class="pub-n ' + kind + '" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px"><span><b>' + judul + '</b><br>' + baris.join('<br>') + '</span></div>';
+  }
+  function label(x, y, w, teks, center) {
+    return '<div class="pub-l" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px' + (center ? ';text-align:center' : '') + '">' + teks + '</div>';
+  }
+  // panah lurus: tail di (x, y), n = panjang sampai ujung kepala panah
+  function arrowH(x, y, n, toLeft, dashed, nama) {
+    var d = toLeft ? 'M ' + n + ' 4 L 4 4' : 'M 0 4 L ' + (n - 4) + ' 4';
+    return '<svg class="pub-ar" role="img" aria-label="' + nama + '" width="' + n + '" height="8" viewBox="0 0 ' + n + ' 8" style="left:' + x + 'px;top:' + (y - 4) + 'px;width:' + n + 'px;height:8px' + (dashed ? ';stroke-dasharray:6 6' : '') + '"><path d="' + d + '" marker-end="url(#pub-ah)"></path></svg>';
+  }
+  function arrowV(x, y, n, dashed, nama) {
+    return '<svg class="pub-ar" role="img" aria-label="' + nama + '" width="8" height="' + n + '" viewBox="0 0 8 ' + n + '" style="left:' + (x - 4) + 'px;top:' + y + 'px;width:8px;height:' + n + 'px' + (dashed ? ';stroke-dasharray:6 6' : '') + '"><path d="M 4 0 L 4 ' + (n - 4) + '" marker-end="url(#pub-ah)"></path></svg>';
+  }
+
+  function alurSection() {
+    var h = '<section class="pub-sec" id="pub-alur" style="padding-top:0"><div class="pub-in">' +
+      '<div class="pub-eyebrow">ALUR KERJA</div>' +
+      '<h2 class="pub-h2">Bagaimana KOMBO JAMA\'AH bekerja</h2>' +
+      '<p class="pub-lead">Dari pengunjung membuka link, sampai data pengurus tersimpan rapi di Google Sheets. Halaman publik dan aplikasi pengurus berjalan dalam satu PWA.</p>' +
+      '<div class="pub-diag"><div class="pub-host">' +
+      '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="pub-ah" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#9cc9b5" stroke="none"></path></marker></defs></svg>' +
+      arrowH(180, 88, 87, false, false, 'Dari Pengunjung ke GitHub Pages, lewat HTTPS') +
+      arrowH(468, 88, 87, false, false, 'Dari GitHub Pages ke Halaman publik, berupa file statis') +
+      arrowH(788, 88, 87, false, false, 'Dari Halaman publik ke Aladhan API, untuk waktu sholat') +
+      arrowV(672, 136, 87, false, 'Dari Halaman publik ke Aplikasi pengurus, saat tombol Masuk Pengurus ditekan') +
+      arrowH(469, 288, 87, true, false, 'Dari Aplikasi pengurus ke LocalStorage, untuk menyimpan data dan sesi') +
+      arrowH(788, 288, 87, false, false, 'Dari Aplikasi pengurus ke Google Apps Script, untuk login serta kirim dan ambil data') +
+      arrowV(982, 352, 87, false, 'Dari Google Apps Script ke Google Sheets, membaca dan menulis spreadsheet') +
+      arrowV(672, 352, 87, true, 'Dari Aplikasi pengurus ke Service worker, sebagai cadangan saat offline') +
+      nodeBox(12, 48, 168, 80, 'g', 'Pengunjung', ['ponsel / browser']) +
+      nodeBox(268, 40, 200, 96, 'a', 'GitHub Pages', ['hosting statis', 'branch main']) +
+      nodeBox(556, 40, 232, 96, 'gr', 'Halaman publik', ['publik.js · tanpa login', 'jadwal sholat untuk umum']) +
+      nodeBox(876, 40, 212, 96, 'b', 'Aladhan API', ['waktu sholat', 'kota / lokasi perangkat']) +
+      nodeBox(268, 240, 200, 96, 'a', 'LocalStorage', ['data · sesi · pengaturan']) +
+      nodeBox(556, 224, 232, 128, 'gr', 'Aplikasi pengurus', ['index.html · PWA satu halaman', 'data jama\'ah · pelanggaran', 'rekap · pengguna · backup']) +
+      nodeBox(876, 224, 212, 128, 'p', 'Google Apps Script', ['Web App API · /exec', 'login · role · pull/push']) +
+      nodeBox(556, 440, 232, 96, 'd', 'Service worker', ['sw.js · cache saat offline']) +
+      nodeBox(876, 440, 212, 96, 'a', 'Google Sheets', ['tab kelas · USERS · DATA']) +
+      label(196, 60, 56, 'HTTPS', true) + label(488, 60, 48, 'statis', true) + label(804, 60, 56, 'jadwal', true) +
+      label(684, 172, 120, 'Masuk Pengurus') + label(486, 260, 52, 'simpan', true) + label(798, 260, 68, 'pull/push', true) +
+      label(994, 388, 96, 'Spreadsheet') + label(684, 388, 100, 'cache offline') +
+      '</div></div>' +
+      '<p class="pub-hint">Geser ke samping untuk melihat seluruh alur.</p>' +
+      '<div class="pub-grid">' +
+        '<div class="pub-card"><h3 style="margin-top:0">Halaman publik</h3><p>Pengunjung langsung melihat jadwal sholat dan amalan tanpa login, lalu bisa menekan Masuk Pengurus.</p></div>' +
+        '<div class="pub-card"><h3 style="margin-top:0">Login pengurus</h3><p>Admin mengelola semua kelas, pengurus dibatasi ke kelasnya.</p></div>' +
+        '<div class="pub-card"><h3 style="margin-top:0">Data perangkat</h3><p>Data, sesi, dan pengaturan disimpan dulu di perangkat, jadi tetap bisa dibuka saat internet putus.</p></div>' +
+        '<div class="pub-card"><h3 style="margin-top:0">Sinkronisasi</h3><p>Perubahan dikirim ke Google Sheets 3 detik kemudian dan diambil ulang setiap 1 menit lewat Apps Script.</p></div>' +
+      '</div>' +
+      '<p style="margin:20px 0 0"><button type="button" class="pub-btn ghost sm" data-href="peta-arsitektur.html">Lihat peta arsitektur lengkap</button></p>' +
+      '</div></section>';
+    return h;
+  }
+
   var pub = document.createElement('section');
   pub.id = 'pub';
   pub.innerHTML =
@@ -173,7 +244,7 @@
         '<button type="button" class="t" data-go="akses">Akses</button>' +
         '<button type="button" class="t" data-go="amalan">Amalan</button>' +
         '<button type="button" class="t" data-go="sholat">Jadwal Sholat</button>' +
-        '<button type="button" class="t" data-href="peta-arsitektur.html">Alur Kerja</button>' +
+        '<button type="button" class="t" data-go="alur">Alur Kerja</button>' +
         '<button type="button" class="pub-btn sm pub-go-login">Masuk Pengurus</button>' +
       '</nav>' +
     '</header>' +
@@ -210,6 +281,8 @@
         fiturCard('clock', 'Jadwal sholat', 'Hitung mundur ke sholat berikutnya, sholat sunnah, dan puasa sunnah sesuai kota.') +
       '</div>' +
     '</div></section>' +
+
+    alurSection() +
 
     '<section class="pub-sec" id="pub-akses"><div class="pub-in">' +
       '<div class="pub-eyebrow">AKSES</div>' +
@@ -253,7 +326,7 @@
       '</div>' +
     '</div></section>' +
 
-    '<footer class="pub-foot"><div>&copy; KOMBO JAMA\'AH</div><div><a href="tentang.html">Tentang</a><a href="peta-arsitektur.html">Alur kerja</a></div></footer>' +
+    '<footer class="pub-foot"><div>&copy; KOMBO JAMA\'AH</div><div><a href="tentang.html">Tentang</a><a href="peta-arsitektur.html">Peta arsitektur</a></div></footer>' +
 
     '</div>';
   document.body.appendChild(pub);
