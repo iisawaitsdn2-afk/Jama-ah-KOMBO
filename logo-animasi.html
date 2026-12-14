@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logo COMBO beranimasi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&display=swap">
+<style>
+  /* Layout: satu logo di tengah layar, latar hijau tua; tombol putar ulang di bawahnya */
+  :root {
+    --bg: #0b2a1b;
+    --bg-glow: #14402a;
+    --gold-hi: #fff3c4;
+    --gold: #e2b94a;
+    --gold-lo: #8a6418;
+    --ui: #e8d9a6;
+    --font-display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
+    color-scheme: dark;
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at 50% 45%, var(--bg-glow) 0%, var(--bg) 70%) var(--bg);
+    color: var(--ui);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    font-family: var(--font-display);
+    box-sizing: border-box;
+  }
+  .stage { width: min(100%, 720px); }
+  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .logo-text { font-family: var(--font-display); }
+
+  .draw { fill: none; stroke: url(#gold); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+          stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .fillin { fill: url(#gold); opacity: 0; }
+  .cut { fill: #0b2a1b; opacity: 0; }
+  .detail { fill: none; stroke: #0b2a1b; stroke-width: 1.2; stroke-linecap: round; opacity: 0; }
+  .t-combo { opacity: 0; }
+  .t-sub { opacity: 0; }
+  .rule { stroke: url(#goldh); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .tip { fill: #e2b94a; opacity: 0; }
+  .shine { opacity: 0; }
+
+  .play .draw { animation: draw 1.6s cubic-bezier(.5,0,.2,1) forwards; }
+  .play .d2 { animation-delay: .2s; }
+  .play .d3 { animation-delay: .4s; }
+  .play .fillin { animation: fade 1s ease 1.5s forwards; }
+  .play .cut, .play .detail { animation: fade .7s ease 2.2s forwards; }
+  .play .t-combo { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) 1.9s forwards; }
+  .play .t-sub { animation: sub 1.2s ease 2.9s forwards; }
+  .play .rule { animation: draw 1s ease 3.3s forwards; }
+  .play .tip { animation: fade .5s ease 4.1s forwards; }
+  .play .shine { animation: sweep 2.2s ease-in-out 3.5s 1 forwards; }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes sub { from { opacity: 0; letter-spacing: .5em; } to { opacity: 1; letter-spacing: .12em; } }
+  @keyframes sweep {
+    0% { opacity: 1; transform: translateX(-260px); }
+    100% { opacity: 1; transform: translateX(560px); }
+  }
+
+  button {
+    font: 600 13px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold-hi); background: transparent; border: 1px solid var(--gold-lo);
+    padding: 12px 22px; border-radius: 2px; cursor: pointer;
+  }
+  button:hover { background: rgba(226,185,74,.12); }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play .draw, .play .fillin, .play .cut, .play .detail, .play .t-combo, .play .t-sub, .play .rule, .play .tip, .play .shine { animation-duration: .01s; animation-delay: 0s; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <svg id="logo" class="play" viewBox="0 0 600 290" role="img" aria-label="Logo COMBO Federation and Team">
+    <defs>
+      <!-- emas metalik: terang di atas, garis gelap di tengah, memantul di bawah -->
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff6cc"/>
+        <stop offset=".28" stop-color="#f1d06a"/>
+        <stop offset=".5" stop-color="#c8962c"/>
+        <stop offset=".58" stop-color="#8a6014"/>
+        <stop offset=".78" stop-color="#e6bd52"/>
+        <stop offset="1" stop-color="#b8861f"/>
+      </linearGradient>
+      <linearGradient id="goldh" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e2b94a" stop-opacity=".2"/>
+        <stop offset=".5" stop-color="#f1d06a"/>
+        <stop offset="1" stop-color="#e2b94a" stop-opacity=".2"/>
+      </linearGradient>
+      <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fffbe6" stop-opacity=".95"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="140%">
+        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".55"/>
+      </filter>
+      <clipPath id="textclip">
+        <text class="logo-text" x="300" y="200" text-anchor="middle" font-size="92" font-weight="900" textLength="350" lengthAdjust="spacingAndGlyphs">COMBO</text>
+      </clipPath>
+
+      <!-- bentuk kubah -->
+      <path id="spire" pathLength="1" d="M300 12 L304 46 L296 46 Z"/>
+      <path id="main" pathLength="1" d="M300 46 C306 60 342 70 342 112 L258 112 C258 70 294 60 300 46 Z"/>
+      <path id="domeL" pathLength="1" d="M236 76 C241 87 262 92 262 112 L210 112 C210 92 231 87 236 76 Z"/>
+      <path id="domeR" pathLength="1" d="M364 76 C369 87 390 92 390 112 L338 112 C338 92 359 87 364 76 Z"/>
+      <path id="wingL" pathLength="1" d="M210 112 C186 112 160 104 128 106 C158 94 186 94 210 98 Z"/>
+      <path id="wingR" pathLength="1" d="M390 112 C414 112 440 104 472 106 C442 94 414 94 390 98 Z"/>
+      <path id="base" pathLength="1" d="M126 112 L474 112 L474 119 L126 119 Z"/>
+    </defs>
+
+    <!-- Ornamen kubah masjid -->
+    <g id="dome" filter="url(#shadow)">
+      <use href="#spire" class="draw"/>
+      <use href="#main" class="draw"/>
+      <use href="#domeL" class="draw d2"/>
+      <use href="#domeR" class="draw d2"/>
+      <use href="#wingL" class="draw d3"/>
+      <use href="#wingR" class="draw d3"/>
+      <use href="#base" class="draw d3"/>
+
+      <use href="#spire" class="fillin"/>
+      <use href="#main" class="fillin"/>
+      <use href="#domeL" class="fillin"/>
+      <use href="#domeR" class="fillin"/>
+      <use href="#wingL" class="fillin"/>
+      <use href="#wingR" class="fillin"/>
+      <use href="#base" class="fillin"/>
+      <circle class="fillin" cx="300" cy="39" r="2.6"/>
+      <circle class="fillin" cx="300" cy="8" r="2.2"/>
+
+      <!-- jendela lengkung dan garis pahatan -->
+      <path class="cut" d="M289 112 V97 A11 11 0 0 1 311 97 V112 Z"/>
+      <path class="cut" d="M226 112 V103 A8 8 0 0 1 242 103 V112 Z"/>
+      <path class="cut" d="M358 112 V103 A8 8 0 0 1 374 103 V112 Z"/>
+      <path class="detail" d="M300 52 C304 66 330 74 334 102"/>
+      <path class="detail" d="M300 52 C296 66 270 74 266 102"/>
+      <path class="detail" d="M236 82 C239 91 252 95 254 104"/>
+      <path class="detail" d="M364 82 C361 91 348 95 346 104"/>
+    </g>
+
+    <!-- COMBO -->
+    <g class="t-combo">
+      <text class="logo-text" x="300" y="200" text-anchor="middle" font-size="92" font-weight="900" textLength="350" lengthAdjust="spacingAndGlyphs" fill="url(#gold)" stroke="#6e4a0c" stroke-width=".8" filter="url(#shadow)">COMBO</text>
+      <g clip-path="url(#textclip)">
+        <rect class="shine" x="0" y="110" width="90" height="100" fill="url(#glint)" transform="skewX(-18)"/>
+      </g>
+    </g>
+
+    <!-- FEDERATION AND TEAM -->
+    <text class="logo-text t-sub" x="300" y="250" text-anchor="middle" font-size="22" font-weight="600" fill="url(#gold)" textLength="330" lengthAdjust="spacing">FEDERATION AND TEAM</text>
+
+    <!-- garis hiasan kiri dan kanan -->
+    <line class="rule" pathLength="1" x1="6" y1="244" x2="108" y2="244"/>
+    <path class="tip" d="M110 244 L100 240.5 L100 247.5 Z"/>
+    <line class="rule" pathLength="1" x1="594" y1="244" x2="492" y2="244"/>
+    <path class="tip" d="M490 244 L500 240.5 L500 247.5 Z"/>
+  </svg>
+</div>
+
+<button id="replay" type="button">Putar ulang</button>
+
+<script>
+  (function () {
+    var svg = document.getElementById('logo');
+    document.getElementById('replay').addEventListener('click', function () {
+      svg.classList.remove('play');
+      void svg.getBoundingClientRect();
+      svg.classList.add('play');
+    });
+  })();
+</script>
+
+</body>
+</html>
