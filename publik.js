@@ -166,9 +166,45 @@
     '.pub-foot{padding:28px clamp(20px,5vw,72px) 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font-size:13px;color:#d4eadf}',
     '.pub-foot a{color:#d4eadf;padding:6px 0;margin-left:20px}',
     '#login .pub-back{display:block;text-align:center;margin:18px 0 4px;color:#9fd4c2;font-size:13px;text-decoration:none}',
+    /* pilihan masuk: Putra / Putri */
+    '#pilih{display:none;position:fixed;inset:0;z-index:110;overflow:auto;color:#fff;font-family:Fredoka,Poppins,system-ui,sans-serif;background:radial-gradient(120% 85% at 50% 0%,#9b5cf2 0%,#7a30e3 38%,#5a24b8 76%,#43188f 100%)}',
+    '#pilih .pl-wrap{position:relative;max-width:1040px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:20px clamp(16px,4vw,44px) 32px}',
+    '#pilih .pl-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}',
+    '#pilih .pl-ypp{width:clamp(56px,11vw,100px);height:auto;border-radius:50%;box-shadow:0 6px 20px rgba(30,8,80,.35)}',
+    '#pilih .pl-kp{width:clamp(120px,24vw,210px);height:auto;border-radius:22px}',
+    '#pilih .pl-h1{margin:6px 0 0;text-align:center;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(34px,7.4vw,76px);line-height:1.05;color:#f4f2f8}',
+    '#pilih .pl-h2{margin:0;text-align:center;font-weight:700;font-size:clamp(42px,9vw,92px);line-height:1;letter-spacing:.01em;color:#fff;text-shadow:0 4px 0 rgba(60,20,140,.45)}',
+    '#pilih .pl-grid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,4.5vw,56px);margin-top:clamp(16px,3vw,28px)}',
+    '#pilih .pl-opt{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.4vw,22px);-webkit-tap-highlight-color:transparent;transition:transform .18s ease}',
+    '#pilih .pl-pill{width:100%;border-radius:clamp(20px,3.6vw,34px);background:#ececec;color:#7b68ee;font-weight:700;font-size:clamp(28px,7vw,76px);line-height:1;padding:clamp(8px,1.6vw,16px) 0;letter-spacing:.03em;text-shadow:0 3px 0 #5646d4;box-shadow:0 8px 0 rgba(48,16,120,.35);transition:background .18s,box-shadow .18s}',
+    '#pilih .pl-card{width:min(100%,400px);height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(25,6,70,.4))}',
+    '#pilih .pl-opt:hover,#pilih .pl-opt:focus-visible{transform:translateY(-6px)}',
+    '#pilih .pl-opt:hover .pl-pill,#pilih .pl-opt:focus-visible .pl-pill{background:#fff;box-shadow:0 8px 0 rgba(48,16,120,.5)}',
+    '#pilih .pl-opt:active{transform:translateY(-1px) scale(.98)}',
+    '#pilih .pl-opt:focus-visible{outline:3px solid #fff;outline-offset:8px;border-radius:30px}',
+    '#pilih .pl-back{margin-top:auto;padding:22px 0 0;color:#e3d6ff;font-size:15px;text-decoration:none;background:none;border:0;cursor:pointer;font-family:inherit}',
+    '#pilih .pl-back:hover{color:#fff}',
+    '#login .pub-jk{margin:14px 0 14px;text-align:center;font-size:13px;color:#9fd4c2}',
+    '#login .pub-jk b{display:inline-block;padding:4px 14px;border-radius:999px;background:rgba(159,212,194,.16);color:#fff;font-size:14px;letter-spacing:.04em}',
+    '#login .pub-jk button{margin-left:8px;background:none;border:0;color:#9fd4c2;font:inherit;text-decoration:underline;cursor:pointer}',
     '@media(max-width:640px){.pub-links button.t{display:none}.pub-today{padding:22px}.pub-item em{display:none}}',
-    '@media(prefers-reduced-motion:no-preference){#pub{scroll-behavior:smooth}}'
+    '@media(prefers-reduced-motion:no-preference){#pub{scroll-behavior:smooth}}',
+    '@keyframes plFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}',
+    '@keyframes plFloatSm{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}',
+    '@media(prefers-reduced-motion:no-preference){',
+      '#pilih .pl-card{animation:plFloat 3.6s ease-in-out infinite;will-change:transform}',
+      '#pilih .pl-opt[data-jk=putri] .pl-card{animation-duration:4.2s;animation-delay:-1.4s}',
+      '#pilih .pl-opt:hover .pl-card,#pilih .pl-opt:focus-visible .pl-card{animation-duration:2s}',
+      '#pilih .pl-ypp{animation:plFloatSm 4.5s ease-in-out infinite}',
+      '#pilih .pl-kp{animation:plFloatSm 5s ease-in-out infinite;animation-delay:-2s}',
+    '}',
+    '@media(prefers-reduced-motion:reduce){#pilih .pl-opt{transition:none}}'
   ].join('');
+
+  var fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet';
+  fontLink.href = 'https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@1,500&display=swap';
+  document.head.appendChild(fontLink);
   document.head.appendChild(style);
 
   /* ---------- isi halaman ---------- */
@@ -375,7 +411,69 @@
     if (target) target.scrollIntoView({ block: 'start' });
   });
 
+  /* ---------- pilihan masuk: Putra / Putri ---------- */
+  var JK_KEY = 'kombo_jk';
+  var JK_LABEL = { putra: 'Putra', putri: 'Putri' };
+
+  var pilih = document.createElement('div');
+  pilih.id = 'pilih';
+  pilih.setAttribute('role', 'region');
+  pilih.setAttribute('aria-label', 'Pilih masuk sebagai santri putra atau putri');
+  pilih.innerHTML =
+    '<div class="pl-wrap">' +
+      '<div class="pl-top">' +
+        '<img class="pl-ypp" src="aset/logo-ypp.png" alt="Logo Yayasan Pondok Pesantren Walisongo Sragen" width="100" height="100">' +
+        '<img class="pl-kp" src="aset/logo-king-perpus.png" alt="King Perpus, Literasi ISWA 2027-2028" width="210" height="131">' +
+      '</div>' +
+      '<h1 class="pl-h1">Masuk Sebagai</h1>' +
+      '<p class="pl-h2">Santri</p>' +
+      '<div class="pl-grid">' +
+        '<button type="button" class="pl-opt" data-jk="putra" aria-label="Masuk sebagai santri putra">' +
+          '<span class="pl-pill">PUTRA</span>' +
+          '<img class="pl-card" src="aset/santri-putra.png" alt="" width="400" height="465">' +
+        '</button>' +
+        '<button type="button" class="pl-opt" data-jk="putri" aria-label="Masuk sebagai santri putri">' +
+          '<span class="pl-pill">PUTRI</span>' +
+          '<img class="pl-card" src="aset/santri-putri.png" alt="" width="400" height="465">' +
+        '</button>' +
+      '</div>' +
+      '<button type="button" class="pl-back">← Kembali ke halaman depan</button>' +
+    '</div>';
+  document.body.appendChild(pilih);
+
+  function showPilih() {
+    pub.style.display = 'none';
+    app.style.display = 'none';
+    login.style.display = 'none';
+    pilih.style.display = 'block';
+    pilih.scrollTop = 0;
+    var first = pilih.querySelector('.pl-opt');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function setLoginJk(jk) {
+    var el = document.getElementById('lg-jk');
+    if (!el) return;
+    el.querySelector('b').textContent = 'Masuk ' + (JK_LABEL[jk] || '');
+    el.style.display = JK_LABEL[jk] ? '' : 'none';
+  }
+
+  pilih.querySelectorAll('.pl-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var jk = btn.getAttribute('data-jk');
+      try { sessionStorage.setItem(JK_KEY, jk); } catch (e) { /* abaikan */ }
+      pilih.style.display = 'none';
+      setLoginJk(jk);
+      showLoginPage();
+    });
+  });
+  pilih.querySelector('.pl-back').addEventListener('click', function () { showPublic(); });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && pilih.style.display === 'block') showPublic();
+  });
+
   function showPublic() {
+    pilih.style.display = 'none';
     pub.style.display = 'block';
     app.style.display = 'none';
     login.style.display = 'none';
@@ -392,11 +490,20 @@
   }
 
   pub.querySelectorAll('.pub-go-login').forEach(function (btn) {
-    btn.addEventListener('click', showLoginPage);
+    btn.addEventListener('click', showPilih);
   });
 
   var loginInner = login.querySelector('.lg-inner');
   if (loginInner) {
+    var jkTag = document.createElement('p');
+    jkTag.className = 'pub-jk';
+    jkTag.id = 'lg-jk';
+    jkTag.style.display = 'none';
+    jkTag.innerHTML = '<b></b><button type="button">Ganti pilihan</button>';
+    jkTag.querySelector('button').addEventListener('click', showPilih);
+    loginInner.insertBefore(jkTag, loginInner.firstChild);
+
+
     var back = document.createElement('a');
     back.className = 'pub-back';
     back.href = '#jadwal-sholat';
