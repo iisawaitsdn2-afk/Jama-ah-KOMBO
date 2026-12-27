@@ -490,7 +490,7 @@
   }
 
   pub.querySelectorAll('.pub-go-login').forEach(function (btn) {
-    btn.addEventListener('click', showPilih);
+  btn.addEventListener('click', showLoginPage);
   });
 
   var loginInner = login.querySelector('.lg-inner');
